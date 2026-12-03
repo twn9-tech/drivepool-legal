@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b33">
+  <meta name="description" content="Kebijakan privasi DrivePool: data akun, metadata file, Google Drive, Firebase, dan cache lokal.">
+  <title>Kebijakan Privasi — DrivePool</title>
+  <link rel="icon" type="image/png" href="assets/drivepool-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="DrivePool, beranda"><img src="assets/drivepool-icon.png" alt=""><span>DrivePool</span></a>
+    <nav aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="terms.html">Ketentuan</a><a class="nav-contact" href="mailto:twn0900014936@gmail.com">Hubungi kami</a></nav>
+  </header>
+
+  <main class="document wrap">
+    <div class="document-kicker"><span class="pulse-dot"></span> DOKUMEN DRIVEPOOL</div>
+    <h1>Kebijakan Privasi</h1>
+    <p class="document-intro">Kebijakan ini menjelaskan informasi yang digunakan DrivePool untuk menghubungkan akun Google Drive, menyimpan indeks file, dan menampilkan isi file yang Anda pilih.</p>
+    <p class="updated">Berlaku mulai <time datetime="2026-12-03">3 Desember 2026</time></p>
+
+    <aside class="callout">
+      <strong>Intinya</strong>
+      <p>Konten file yang Anda unggah disimpan pada Google Drive yang Anda pilih. Metadata katalog disinkronkan ke Firestore dan juga dicache secara lokal per akun. Keluar dari DrivePool tidak menghapus cache lokal.</p>
+    </aside>
+
+    <section>
+      <h2>1. Informasi yang digunakan</h2>
+      <p>Saat Anda masuk, DrivePool menggunakan Firebase Authentication dengan kredensial Google. Firebase memberikan identitas pengguna aplikasi seperti UID dan, bila tersedia, alamat email serta nama profil.</p>
+      <p>Ketika Anda menautkan akun Google Drive, aplikasi menggunakan alamat email dan nama akun, informasi kuota penyimpanan, serta status dan waktu sinkronisasi. DrivePool meminta cakupan OAuth <code>drive.file</code> dan <code>userinfo.email</code> untuk fungsi pengelolaan file dan identifikasi akun.</p>
+      <p>Untuk setiap file yang dikelola, DrivePool menyimpan metadata seperti nama file, jenis MIME, ukuran, ID file Google Drive, akun Drive yang terkait, serta waktu pembuatan atau sinkronisasi. DrivePool tidak mengunggah isi file ke Firestore.</p>
+    </section>
+
+    <section>
+      <h2>2. Di mana data disimpan</h2>
+      <ul>
+        <li><strong>Google Drive:</strong> isi file yang Anda unggah ditempatkan di folder <code>DrivePool_Storage</code> pada akun Drive yang dipilih. File tetap berada pada layanan Google Drive dan mengikuti pengaturan serta ketentuan Google.</li>
+        <li><strong>Firebase Firestore:</strong> indeks akun dan katalog metadata file disimpan di bawah identitas Firebase UID Anda agar dapat disinkronkan antarperangkat.</li>
+        <li><strong>Perangkat Android:</strong> Room menyimpan cache metadata akun dan file yang dipisahkan berdasarkan Firebase UID. Preview yang diunduh untuk ditampilkan disimpan sementara di cache aplikasi.</li>
+      </ul>
+      <p>Aplikasi menyimpan access token Google Drive sementara di memori perangkat untuk membantu operasi Drive. Kode aplikasi menetapkan masa pakai cache token sekitar 45 menit; token tersebut bukan metadata katalog Firestore.</p>
+    </section>
+
+    <section>
+      <h2>3. Cara informasi digunakan dan dibagikan</h2>
+      <p>Informasi digunakan untuk masuk ke aplikasi, menghubungkan akun Drive, menampilkan dan menyinkronkan daftar akun/file, menghitung ruang yang tersedia, mengunggah atau mengunduh file, serta menampilkan preview yang didukung.</p>
+      <p>Data diproses oleh layanan Google yang diperlukan untuk fungsi tersebut, termasuk Firebase Authentication, Firebase Firestore, Google Play Services/Google Identity, dan Google Drive. DrivePool tidak menjual informasi pribadi atau menggunakannya untuk iklan.</p>
+      <p>Aturan Firestore pada proyek mengarahkan akses data ke pengguna yang UID-nya cocok dengan pemilik data. Namun, tidak ada layanan atau perangkat lunak yang dapat menjamin keamanan mutlak.</p>
+    </section>
+
+    <section>
+      <h2>4. Penyimpanan, penghapusan, dan kendali Anda</h2>
+      <p>Keluar dari DrivePool hanya mengakhiri sesi aplikasi; tindakan itu tidak menghapus database Room lokal. Untuk menghapus cache lokal, gunakan pengaturan Android untuk menghapus data aplikasi atau hapus instalasi aplikasi. Tindakan tersebut tidak menghapus metadata cloud maupun file Google Drive.</p>
+      <p>Menghapus file melalui fungsi hapus di DrivePool meminta Google Drive menghapus file terkait dan menghapus metadata katalog yang bersangkutan. Menghapus tautan akun Drive dari aplikasi tidak dengan sendirinya menghapus file yang tersimpan pada akun Google Drive tersebut. Periksa Google Drive sebelum menghapus file atau mencabut akses.</p>
+      <p>Jika ingin meminta akses, koreksi, atau penghapusan metadata yang dikelola DrivePool, hubungi kami melalui alamat di bagian Kontak. Permintaan tidak menghapus salinan atau catatan yang masih dikelola Google sesuai kebijakan mereka. Anda juga dapat meninjau atau mencabut akses aplikasi dari pengaturan keamanan Akun Google.</p>
+      <p>DrivePool tidak menetapkan jangka waktu retensi cloud tetap pada aplikasi. Metadata disimpan selama diperlukan untuk fungsi katalog dan sinkronisasi, atau sampai dihapus melalui fungsi aplikasi atau permintaan yang dapat kami proses.</p>
+    </section>
+
+    <section>
+      <h2>5. Situs informasi ini</h2>
+      <p>Situs ini menyajikan halaman statis melalui GitHub Pages. Penyedia hosting dapat memproses informasi teknis permintaan web sesuai kebijakannya. DrivePool tidak menambahkan formulir, cookie pelacakan, atau alat iklan pada halaman ini.</p>
+    </section>
+
+    <section>
+      <h2>6. Perubahan kebijakan</h2>
+      <p>Kebijakan dapat diperbarui bila aliran data atau fungsi aplikasi berubah. Tanggal berlaku di bagian atas halaman menunjukkan revisi terakhir yang dipublikasikan. Jika perubahan berdampak penting pada data yang digunakan, informasi perubahan akan disampaikan melalui pembaruan aplikasi atau halaman ini.</p>
+    </section>
+
+    <section class="contact-card">
+      <p class="eyebrow">PERTANYAAN PRIVASI</p>
+      <h2>Hubungi DrivePool</h2>
+      <p>Untuk pertanyaan atau permintaan terkait data, kirim email ke <a href="mailto:twn0900014936@gmail.com">twn0900014936@gmail.com</a>.</p>
+    </section>
+    <p class="back-link"><a href="index.html">← Kembali ke beranda</a></p>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="brand footer-brand" href="index.html"><img src="assets/drivepool-icon.png" alt=""><span>DrivePool</span></a>
+    <p>Informasi aplikasi DrivePool untuk Android.</p>
+    <div class="footer-links"><a href="privacy.html" aria-current="page">Kebijakan privasi</a><a href="terms.html">Ketentuan layanan</a><a href="mailto:twn0900014936@gmail.com">Kontak</a></div>
+    <small>© 2026 DrivePool</small>
+  </footer>
+</body>
+</html>

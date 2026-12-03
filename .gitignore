@@ -1,0 +1,9 @@
+# Webdev planning notes stay in the private workspace.
+/plan.md
+/TODO.md
+
+# Local-only files.
+.env
+.env.*
+!.env.example
+.DS_Store
