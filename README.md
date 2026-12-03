@@ -1,19 +1,22 @@
 # DrivePool — situs informasi
 
-Situs statis berbahasa Indonesia untuk aplikasi Android DrivePool. Repo ini hanya berisi halaman informasi, kebijakan privasi, ketentuan layanan, ikon aplikasi, dan konfigurasi GitHub Pages; source aplikasi Android berada di repo privat yang terpisah.
+Situs statis berbahasa Indonesia untuk aplikasi Android DrivePool. Repo publik ini hanya berisi halaman informasi, kebijakan privasi, ketentuan layanan, ikon aplikasi, dan skrip build situs; source aplikasi Android berada di repo privat yang terpisah.
 
-## Halaman
+## Halaman publik
 
-- Beranda: `index.html`
-- Kebijakan privasi: `privacy.html`
-- Ketentuan layanan: `terms.html`
+GitHub Pages sudah diaktifkan dari branch `main`, folder root:
 
-## GitHub Pages
+- Beranda: <https://twn9-tech.github.io/drivepool-legal/>
+- Kebijakan privasi: <https://twn9-tech.github.io/drivepool-legal/privacy.html>
+- Ketentuan layanan: <https://twn9-tech.github.io/drivepool-legal/terms.html>
 
-Setelah repo publik ini disiapkan, alamat halaman mengikuti pola:
+## Berkas utama
 
-- `https://twn9-tech.github.io/drivepool-legal/`
-- `https://twn9-tech.github.io/drivepool-legal/privacy.html`
-- `https://twn9-tech.github.io/drivepool-legal/terms.html`
+- `index.html`: beranda DrivePool.
+- `privacy.html`: kebijakan privasi aplikasi.
+- `terms.html`: ketentuan layanan.
+- `styles.css`: gaya responsif.
+- `assets/drivepool-icon.png`: ikon aplikasi.
+- `build.sh`: menyiapkan hasil situs statis pada `dist/` untuk build terkelola.
 
-Alamat tersebut belum dianggap aktif sampai deployment GitHub Pages berhasil. Jika nama repository berubah, perbarui URL di sini dan pada Google Cloud Branding.
+Konten halaman legal menjelaskan penggunaan Firebase Authentication/Firestore, Google Drive, dan cache lokal sesuai implementasi aplikasi yang diperiksa. Tanggal efektif dokumen ditampilkan pada masing-masing halaman.
